@@ -25,8 +25,8 @@ spring:
       name: admin
       password: admin
     jwt:
-      secret-key: ${secrets.JWT_SECRET}
-      expiration-time: ${secrets.JWT_EXPIRATION:86400000}
+      secret-key: ${JWT_SECRET}
+      expiration-time: ${JWT_EXPIRATION:86400000}
 
 management:
   endpoints:
