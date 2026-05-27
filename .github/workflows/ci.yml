@@ -1,9 +1,5 @@
 name: Java CI
 
-env:
-  JWT_SECRET: ${{ secrets.JWT_SECRET || 'VGhpc0lzQVRlc3RTZWNyZXRLZXlGb3JKV1QxMjM0NTY3ODkwMTIzNDU2' }}
-  JWT_EXPIRATION: ${{ secrets.JWT_EXPIRATION || '86400000' }}
-
 on:
   push:
     branches:
