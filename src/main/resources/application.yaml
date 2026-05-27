@@ -2,6 +2,9 @@ spring:
   application:
     name: roster-builder-api
 
+  config:
+    import: optional:file:.env[.properties]
+
   datasource:
     url: jdbc:h2:mem:rosterdb
     driver-class-name: org.h2.Driver
@@ -21,6 +24,9 @@ spring:
     user:
       name: admin
       password: admin
+    jwt:
+      secret-key: ${JWT_SECRET}
+      expiration-time: ${JWT_EXPIRATION:86400000}
 
 management:
   endpoints:
