@@ -9,7 +9,6 @@ import org.springframework.test.util.ReflectionTestUtils;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@WebMvcTest(JwtService.class)
 public class JwtServiceTest {
 
     private JwtService jwtService;
