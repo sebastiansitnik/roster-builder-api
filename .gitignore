@@ -20,6 +20,7 @@ application-local.yml
 application-dev.yml
 *.jks
 keystore
+.env
 
 # OS
 .DS_Store
