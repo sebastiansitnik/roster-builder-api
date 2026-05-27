@@ -1,4 +1,0 @@
-security:
-  jwt:
-    secret-key: VGhpc0lzQVRlc3RTZWNyZXRLZXlGb3JKV1QxMjM0NTY3ODkwMTIzNDU2
-    expiration-time: 86400000

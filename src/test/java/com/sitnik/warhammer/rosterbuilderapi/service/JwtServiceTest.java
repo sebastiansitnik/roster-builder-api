@@ -4,12 +4,12 @@ import com.sitnik.warhammer.rosterbuilderapi.entity.User;
 import io.jsonwebtoken.ExpiredJwtException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.test.context.ActiveProfiles;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@ActiveProfiles("test")
+@WebMvcTest(JwtService.class)
 public class JwtServiceTest {
 
     private JwtService jwtService;
