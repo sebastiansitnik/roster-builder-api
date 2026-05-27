@@ -34,9 +34,6 @@ jobs:
     name: Run tests
     runs-on: ubuntu-latest
     needs: build
-    env:
-      JWT_SECRET: ${{ secrets.JWT_SECRET }}
-      JWT_EXPIRATION: ${{ secrets.JWT_JWT_EXPIRATION }}
 
     steps:
       - name: Checkout repository
@@ -56,6 +53,9 @@ jobs:
     name: Smoke test application
     runs-on: ubuntu-latest
     needs: test
+    env:
+      JWT_SECRET: ${{ secrets.JWT_SECRET }}
+      JWT_EXPIRATION: ${{ secrets.JWT_JWT_EXPIRATION }}
 
     steps:
       - name: Checkout repository
