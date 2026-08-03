@@ -46,7 +46,7 @@ jobs:
           java-version: 21
           cache: maven
 
-      - name: Run coverage
+      - name: Run coverage and tests
         run: mvn -B clean verify --file pom.xml
 
   smoke-test:

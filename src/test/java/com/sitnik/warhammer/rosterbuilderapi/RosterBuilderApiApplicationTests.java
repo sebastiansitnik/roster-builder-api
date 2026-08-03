@@ -1,8 +1,13 @@
 package com.sitnik.warhammer.rosterbuilderapi;
 
-import org.springframework.test.context.ActiveProfiles;
+import org.junit.jupiter.api.Test;
 
-@ActiveProfiles("test")
-class RosterBuilderApiApplicationTests {
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
+class RosterBuilderApiApplicationMainTest {
+
+    @Test
+    void shouldRunMainMethod() {
+        assertDoesNotThrow(() -> RosterBuilderApiApplication.main(new String[]{}));
+    }
 }
