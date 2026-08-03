@@ -31,7 +31,7 @@ jobs:
         run: mvn -B clean compile --file pom.xml
 
   test:
-    name: Run tests
+    name: Run tests and coverage
     runs-on: ubuntu-latest
     needs: build
 
@@ -46,8 +46,8 @@ jobs:
           java-version: 21
           cache: maven
 
-      - name: Run tests
-        run: mvn -B test --file pom.xml
+      - name: Run coverage
+        run: mvn -B clean verify --file pom.xml
 
   smoke-test:
     name: Smoke test application
