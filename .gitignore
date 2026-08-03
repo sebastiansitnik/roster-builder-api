@@ -1,6 +1,5 @@
 # Maven wrapper
 .mvn/wrapper/maven-wrapper.jar
-HELP.md
 
 # Maven
 .mvn/timing.properties
@@ -21,6 +20,7 @@ application-local.yml
 application-dev.yml
 *.jks
 keystore
+.env
 
 # OS
 .DS_Store

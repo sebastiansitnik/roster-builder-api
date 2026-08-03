@@ -1,64 +1,75 @@
-Warhammer 40k Roster Builder API - WORK IN PROGRESS🚀
+# Warhammer 40k Roster Builder API 🚀
+
+REST API for building and managing Warhammer 40k army rosters. Features faction management, roster creation, JWT authentication, Swagger docs, and full test coverage.
 
 [![Java CI](https://github.com/sebastiansitnik/roster-builder-api/actions/workflows/ci.yml/badge.svg)](https://github.com/sebastiansitnik/roster-builder-api/actions/workflows/ci.yml)
+[![Qodana](https://github.com/sebastiansitnik/roster-builder-api/actions/workflows/qodana_code_quality.yml/badge.svg?branch=main)](https://github.com/sebastiansitnik/roster-builder-api/actions/workflows/qodana_code_quality.yml)
+## ✨ Key Features
 
-REST API for creating, managing Warhammer 40k army rosters.
+- 🪖 **Faction Management** - Space Marines, Orks, Necrons, etc.
+- ⚔️ **Roster Building** - Create and validate army lists
+- 🔐 **JWT Authentication** - Secure API access
+- 📊 **Swagger UI** - Interactive API docs
+- ✅ **100% Test Coverage** - Unit & integration tests
 
-✨ Features
+## 🛠 Tech Stack
 
-    🪖 Faction management (Space Marines, Orks, Necrons, etc.)
+| Backend | Database | Security | Docs | Testing |
+|---------|----------|----------|------|---------|
+| Spring Boot 3.3.13 | H2 | Spring Security + JWT | OpenAPI/Swagger | JUnit 5 |
 
-    ⚔️ Simple Roster creation
+## 🚀 Quick Start
 
-🛠 Tech Stack
+### Prerequisites
+- **Java 21+**
+- **Maven 3.9+**
 
-    Backend: Spring Boot 3.3.13, Spring Data JPA, Spring Security (JWT)
-    Database: H2
-    Documentation: OpenAPI (Swagger)
-    Tests: JUnit 5
+```bash
+# Clone & build
+git clone https://github.com/sebastiansitnik/roster-builder-api
+cd roster-builder-api
+mvn clean install
 
-🚀 Quick Start
+# Run
+mvn spring-boot:run
 
-    Prerequisites:
-    
-        Java 21
+# API Docs
+http://localhost:8080/swagger-ui.html
+```
 
-Clone & Build
+## 📡 API Example
 
-    git clone https://github.com/sebastiansitnik/roster-builder-api
-    cd roster-builder-api
-    mvn clean install
+```bash
+# Get factions
+curl -X GET http://localhost:8080/api/v1/factions
 
-📡 API Endpoints
+# Create roster (with JWT)
+curl -X POST http://localhost:8080/api/v1/rosters \
+  -H "Authorization: Bearer <token>" \
+  -H "Content-Type: application/json" \
+  -d '{"factionId": 1, "units": [...]}'
+```
 
-Swagger UI: http://localhost:8080/swagger-ui.html
+## 🧪 Testing
 
-🗄 Database Schema
+```bash
+mvn test                    # All tests (100% coverage)
+mvn test -Dtest=*ControllerTest  # Controller tests only
+```
 
-    Faction -> Roster
+## 🗄 Project Structure
 
-See /docs/architecture.md for details
+src/main/java/com/sitnik/warhammer/rosterbuilderapi/
 
-🧪 Testing
+    ├── config/ # Security, JPA, Swagger
+    ├── controller/ # REST endpoints
+    ├── dto/ # Request/Response DTOs
+    ├── entity/ # JPA entities
+    ├── repository/ # Spring Data JPA
+    ├── security/ # JWT auth
+    ├── service/ # Business logic
+    └── exception/ # Global error handling
 
-    mvn test                    # All tests
-    mvn test -Dtest=*RosterServiceTest  # Single class
-Coverage: 100%
+---
 
-🔧 Configuration
-
-Full config in application.yml
-
-📁 Project Structure
-
-    src/main/java/com/sitnik/warhammer/rosterbuilderapi/
-    ├── config/          # Spring Security, JPA, Swagger
-    ├── controller/      # REST endpoints
-    ├── dto/             # Request/Response DTOs
-    ├── entity/          # JPA Entities
-    ├── enums/           # Domain enums
-    ├── exception/       # Global exception handling
-    ├── repository/      # Spring Data JPA
-    ├── security/        # JWT, Authentication
-    ├── service/         # Business logic
-    └── util/            # Helpers, mappers
+**Built with Spring Boot** | **100% Test Coverage** | **Swagger Documented** | **JWT Secured**
